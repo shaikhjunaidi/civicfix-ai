@@ -1,0 +1,17 @@
+module.exports = {
+  User: require('./User'),
+  Department: require('./Department'),
+  Category: require('./Category'),
+  Complaint: require('./Complaint'),
+  ComplaintImage: require('./ComplaintImage'),
+  Assignment: require('./Assignment'),
+  ComplaintUpdate: require('./ComplaintUpdate'),
+  Verification: require('./Verification'),
+  Notification: require('./Notification'),
+  DuplicateComplaint: require('./DuplicateComplaint'),
+  AiAnalysisResult: require('./AiAnalysisResult'),
+  EscalationRule: require('./EscalationRule'),
+  EscalationHistory: require('./EscalationHistory'),
+  Feedback: require('./Feedback'),
+  AuditLog: require('./AuditLog'),
+};

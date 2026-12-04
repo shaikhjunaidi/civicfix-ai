@@ -1,0 +1,41 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  ai-service:
+    build:
+      context: ./ai-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads_data:/app/uploads
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: mongodb://mongodb:27017/civicfix_db
+      AI_SERVICE_URL: http://ai-service:8000
+      SESSION_SECRET: ${SESSION_SECRET:-change_this_secret}
+      FRONTEND_URL: http://localhost:5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads_data:/app/backend/uploads
+    depends_on:
+      - mongodb
+      - ai-service
+
+volumes:
+  mongo_data:
+  uploads_data:

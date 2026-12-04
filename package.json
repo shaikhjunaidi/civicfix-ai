@@ -1,0 +1,15 @@
+{
+  "name": "civicfix-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CivicFix AI - MERN + Python FastAPI Smart Community Problem Detection & Resolution Platform",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "start:backend": "npm --prefix backend start",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "seed:db": "node backend/scripts/seed.js",
+    "test:backend": "npm --prefix backend test",
+    "test:ai": "python tests/ai/test_ai_service.py -v"
+  }
+}
