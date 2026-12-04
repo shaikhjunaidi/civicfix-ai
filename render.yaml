@@ -25,10 +25,8 @@ services:
         generateValue: true
       - key: MONGODB_URI
         sync: false
-      - key: FRONTEND_URL
-        sync: false
       - key: AI_SERVICE_URL
         fromService:
           type: web
           name: civicfix-ai-service
-          property: hostport
+          property: host

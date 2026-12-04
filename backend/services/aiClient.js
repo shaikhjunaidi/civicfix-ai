@@ -6,7 +6,8 @@ const { haversineMeters } = require('../utils/validate');
 const aiHttp = axios.create({ proxy: false });
 const AI_URL = () => {
   const raw = process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000';
-  return raw.startsWith('http://') || raw.startsWith('https://') ? raw : `http://${raw}`;
+  if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
+  return raw.includes('.onrender.com') ? `https://${raw}` : `http://${raw}`;
 };
 const TIMEOUT = () => Number(process.env.AI_REQUEST_TIMEOUT_MS || 15000);
 
