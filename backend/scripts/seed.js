@@ -74,9 +74,11 @@ function createSamplePng(filePath, bgRgb, accentRgb, drawBox = true) {
   return png.length;
 }
 
-async function seedDatabase({ exitOnComplete = true } = {}) {
-  const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/civicfix_db';
-  await connectDB(uri);
+async function seedDatabase({ exitOnComplete = true, skipConnect = false } = {}) {
+  if (!skipConnect) {
+    const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/civicfix_db';
+    await connectDB(uri);
+  }
 
   await Promise.all([
     Department.deleteMany({}),
@@ -308,6 +310,13 @@ async function seedDatabase({ exitOnComplete = true } = {}) {
   if (exitOnComplete) process.exit(0);
 }
 
+async function seedIfEmpty() {
+  const deptCount = await Department.countDocuments();
+  if (deptCount > 0) return false;
+  await seedDatabase({ exitOnComplete: false, skipConnect: true });
+  return true;
+}
+
 if (require.main === module) {
   seedDatabase().catch((err) => {
     console.error('[CivicFix Seed Error]', err);
@@ -315,4 +324,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { seedDatabase };
+module.exports = { seedDatabase, seedIfEmpty };

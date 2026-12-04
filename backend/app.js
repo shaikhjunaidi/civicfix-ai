@@ -35,6 +35,7 @@ function createApp({ mongoUrl } = {}) {
   const allowedOrigins = [
     process.env.FRONTEND_URL || 'http://localhost:5173',
     process.env.RENDER_EXTERNAL_URL,
+    process.env.RAILWAY_PUBLIC_DOMAIN ? `https://${process.env.RAILWAY_PUBLIC_DOMAIN}` : null,
   ].filter(Boolean);
 
   app.use(
@@ -62,8 +63,10 @@ function createApp({ mongoUrl } = {}) {
   };
 
   if (mongoUrl) {
+    const hasDbPath = /mongodb(?:\+srv)?:\/\/[^/]+\/[^?]+/.test(mongoUrl);
     sessionConfig.store = MongoStore.create({
       mongoUrl,
+      ...(hasDbPath ? {} : { dbName: 'civicfix_db' }),
       ttl: 7 * 24 * 60 * 60,
     });
   }
